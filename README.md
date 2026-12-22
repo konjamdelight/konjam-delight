@@ -76,3 +76,16 @@ Commit the change. The site updates in about a minute.
 - The cart is stored in the customer's browser. It stays after they open WhatsApp, until they choose "Clear my cart".
 - The site shows prices and sends orders. It does not take payment. You confirm payment and delivery on WhatsApp.
 - The logo and product pictures are your own files. Prices printed inside the poster images will not change when you edit `products.js`, so replace the image if a price changes.
+
+## Opening animation
+
+When a customer first opens the site, a short cinematic intro plays (golden light, a chocolate slab that breaks apart, your logo and the line "A little bite of joy"), then the home page opens. It has a **Skip intro** button and can also be skipped with the Esc key.
+
+- **How often:** once, then not again for 7 days. Change `DAYS` in the small script near the top of `index.html` (`0` = every visit).
+- **Replay it:** add `?intro=1` to the website address, or use the "Replay intro" link at the bottom of the page. Add `?intro=0` to skip it.
+- **Change the line of text:** edit `intro.tagline` in `config.js`.
+- **Logo:** the intro uses the logo set in `config.js` (`logo`), so replacing it there updates the intro too.
+- **Not shown** to visitors who have "reduce motion" turned on in their device, or who open a shared product link.
+- **Remove it completely:** delete `intro.css`, `intro.js`, the guard `<script>` in the head, the `<div id="intro">` block and the `<script src="intro.js">` line in `index.html`.
+
+Files for the intro: `intro.css`, `intro.js`, and small additions to `index.html` and `config.js`.
